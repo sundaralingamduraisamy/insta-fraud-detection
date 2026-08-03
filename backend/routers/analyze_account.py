@@ -12,6 +12,7 @@ router = APIRouter()
 
 class AnalysisRequest(BaseModel):
     url: str
+    model_name: str | None = None
 
 def extract_id(input_str: str) -> str:
     """
@@ -48,7 +49,7 @@ async def analyze_account(request: AnalysisRequest):
         features = extract_features(raw_data)
         
         # 4. Predict
-        prediction = model_service.predict(features)
+        prediction = model_service.predict(features, request.model_name)
         
         # 5. Trust Score
         trust_data = calculate_trust_score(features)
@@ -72,7 +73,8 @@ async def analyze_account(request: AnalysisRequest):
             "benchmarks": raw_data.get("benchmarks", {}),
             "score_breakdown": trust_data['breakdown'],
             "ai_explanation": explanation,
-            "is_from_dataset": raw_data.get("is_from_dataset", False)
+            "is_from_dataset": raw_data.get("is_from_dataset", False),
+            "model_used": prediction.get("model_used", "Unknown")
         }
         
     except Exception as e:

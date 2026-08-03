@@ -144,6 +144,10 @@ function DashboardContent() {
                             <RefreshCw className="w-4 h-4" />
                         </button>
                         <div className="h-4 w-px bg-slate-200"></div>
+                        <Link href="/metrics" className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors uppercase tracking-wide flex items-center gap-1">
+                            <BarChart3 className="w-3.5 h-3.5" /> Metrics
+                        </Link>
+                        <div className="h-4 w-px bg-slate-200"></div>
                         <Link href="/" className="text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors uppercase tracking-wide">
                             New Search
                         </Link>
@@ -212,7 +216,9 @@ function DashboardContent() {
                                 <Lock className="w-4 h-4 text-indigo-500" />
                             </div>
                             <div className="flex items-baseline gap-2">
-                                <span className="text-3xl font-bold tracking-tight text-slate-900">99.2%</span>
+                                <span className="text-3xl font-bold tracking-tight text-slate-900">
+                                    {(Math.max(data.fraud_probability, 1 - data.fraud_probability) * 100).toFixed(1)}%
+                                </span>
                             </div>
                         </div>
                     </motion.div>

@@ -40,7 +40,9 @@ export default function Home() {
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-500">
             <a href="#" className="hover:text-slate-900 transition-colors">Product</a>
             <a href="#" className="hover:text-slate-900 transition-colors">Enterprise</a>
-            <a href="#" className="hover:text-slate-900 transition-colors">Developers</a>
+            <a href="/metrics" className="hover:text-slate-900 transition-colors flex items-center gap-1">
+              <BarChart3 className="w-3.5 h-3.5" />Model Metrics
+            </a>
             <div className="h-4 w-px bg-slate-200"></div>
             <a href="#" className="hover:text-slate-900 transition-colors">Sign in</a>
             <button className="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg transition-colors font-medium premium-shadow">

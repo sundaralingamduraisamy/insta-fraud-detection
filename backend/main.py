@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from routers import analyze_account
+from routers import model_metrics
 import uvicorn
 import os
 from dotenv import load_dotenv
@@ -20,6 +21,7 @@ app.add_middleware(
 
 # Include Routers
 app.include_router(analyze_account.router, tags=["Analysis"])
+app.include_router(model_metrics.router, tags=["Model Metrics"])
 
 @app.get("/")
 async def root():
